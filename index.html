@@ -612,6 +612,7 @@ function editRow(i){
  document.getElementById('rowModal').classList.add('active');
 }
 async function saveRow(){
+ if(PREVIEW_READONLY){alert('यह Preview केवल देखने के लिए है। कोई रिकॉर्ड सेव नहीं होगा।');return;}
  const r=regs.find(x=>x.id===currentReg);if(!r||!cloudReady)return;
  if(editingIndex===null&&sharedRole!=='director'&&!sharedCanAdd.has(r.id)){alert('इस रजिस्टर में रिकॉर्ड जोड़ने की अनुमति नहीं है।');return;}
  if(document.getElementById('attachmentPhoto').files[0]||document.getElementById('attachmentPdf').files[0]){alert('फोटो/PDF अपलोड अभी सक्रिय नहीं है। सुरक्षित Storage और उसकी अनुमति जाँच पूरी होने तक फाइल न जोड़ें।');return;}
